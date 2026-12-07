@@ -1,0 +1,156 @@
+
+.sync-status-page {
+  max-width: 700px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 24px 18px;
+  background: #f7faf7;
+  color: #243329;
+}
+
+.sync-status-page h2 {
+  margin: 0 0 7px;
+  font-size: 23px;
+}
+
+.sync-subtitle {
+  color: #788579;
+  font-size: 13px;
+  margin-bottom: 22px;
+}
+
+.connection-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.connection-card.online {
+  background: #e9f6ed;
+  color: #238443;
+}
+
+.connection-card.offline {
+  background: #fdeaea;
+  color: #c33d3d;
+}
+
+.connection-card h3 {
+  margin: 0 0 5px;
+  font-size: 15px;
+}
+
+.connection-card p {
+  margin: 0;
+  font-size: 12px;
+}
+
+.sync-count-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  background: white;
+  border: 1px solid #e5ebe5;
+  border-radius: 12px;
+}
+
+.sync-count-card svg {
+  color: #e39a28;
+}
+
+.sync-count-card h3 {
+  margin: 0 0 4px;
+  font-size: 23px;
+}
+
+.sync-count-card p {
+  margin: 0;
+  color: #788579;
+  font-size: 12px;
+}
+
+.refresh-queue-button {
+  width: 100%;
+  margin-top: 15px;
+  padding: 13px;
+  background: #238443;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.queue-heading {
+  margin: 26px 0 14px;
+  font-size: 16px;
+}
+
+.queue-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  padding: 15px;
+  border: 1px solid #e5ebe5;
+  border-radius: 11px;
+  margin-bottom: 10px;
+}
+
+.queue-item strong {
+  font-size: 14px;
+}
+
+.queue-item p {
+  margin: 6px 0;
+  font-size: 13px;
+}
+
+.queue-item small {
+  color: #788579;
+  font-size: 11px;
+}
+
+.pending-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #a66b08;
+  background: #fff3d9;
+  padding: 7px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+.empty-queue {
+  color: #788579;
+  text-align: center;
+  padding: 25px;
+  background: white;
+  border-radius: 10px;
+}
+
+.sync-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 13px;
+  background: #e9f6ed;
+  color: #238443;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.sync-note svg {
+  flex-shrink: 0;
+}

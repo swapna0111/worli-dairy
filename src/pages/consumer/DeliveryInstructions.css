@@ -1,0 +1,95 @@
+
+.instructions-page {
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 24px 18px;
+  color: #243329;
+}
+
+.instructions-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 30px;
+  color: #238443;
+}
+
+.instructions-header h2 {
+  margin: 0 0 6px;
+  font-size: 22px;
+}
+
+.instructions-header p {
+  margin: 0;
+  color: #7b877d;
+  font-size: 13px;
+}
+
+.instructions-page form {
+  background: #fff;
+  padding: 20px;
+  border: 1px solid #e5ebe5;
+  border-radius: 14px;
+}
+
+.instructions-page h3 {
+  font-size: 16px;
+  margin: 12px 0 16px;
+}
+
+.instruction-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  margin-bottom: 12px;
+  border: 1px solid #e5ebe5;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.instruction-option input {
+  accent-color: #238443;
+}
+
+.instruction-option svg {
+  color: #238443;
+  width: 20px;
+}
+
+.instructions-page textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  border: 1px solid #dce5dc;
+  border-radius: 10px;
+  resize: vertical;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.instructions-page textarea:focus {
+  border-color: #238443;
+}
+
+.instructions-page button {
+  width: 100%;
+  margin-top: 18px;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: #238443;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.success-message {
+  color: #238443;
+  font-size: 14px;
+  text-align: center;
+  margin-top: 14px;
+}

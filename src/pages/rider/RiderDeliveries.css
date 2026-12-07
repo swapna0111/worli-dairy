@@ -1,0 +1,142 @@
+
+.rider-deliveries {
+  max-width: 700px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 24px 18px;
+  background: #f7faf7;
+  color: #243329;
+}
+
+.deliveries-header h2 {
+  margin: 0 0 7px;
+  font-size: 23px;
+}
+
+.deliveries-header p {
+  color: #788579;
+  font-size: 13px;
+  margin: 0 0 22px;
+}
+
+.delivery-summary {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 17px;
+  background: #e9f6ed;
+  color: #238443;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.delivery-summary strong {
+  font-size: 16px;
+}
+
+.delivery-summary p {
+  margin: 5px 0 0;
+  font-size: 12px;
+}
+
+.delivery-card {
+  background: white;
+  border: 1px solid #e5ebe5;
+  border-radius: 13px;
+  padding: 17px;
+  margin-bottom: 15px;
+}
+
+.delivery-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.delivery-card-top h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.delivery-status {
+  padding: 6px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+  background: #fff3d9;
+  color: #a66b08;
+}
+
+.delivery-status.delivered {
+  background: #e5f5e9;
+  color: #238443;
+}
+
+.delivery-status.not-delivered {
+  background: #fdeaea;
+  color: #c33d3d;
+}
+
+.delivery-card > p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #788579;
+  font-size: 13px;
+  margin: 10px 0;
+}
+
+.delivery-card > p svg {
+  color: #238443;
+  flex-shrink: 0;
+}
+
+.delivery-product {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 0;
+  margin-top: 12px;
+  border-top: 1px solid #edf1ed;
+  font-size: 13px;
+}
+
+.delivery-product span {
+  color: #788579;
+}
+
+.delivery-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.delivery-actions button {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 11px 5px;
+  border: none;
+  border-radius: 9px;
+  color: white;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.delivered-button {
+  background: #238443;
+}
+
+.not-delivered-button {
+  background: #d94b4b;
+}
+
+@media (max-width: 380px) {
+  .delivery-actions {
+    flex-direction: column;
+  }
+}
