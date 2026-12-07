@@ -1,12 +1,14 @@
+
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Milk } from "lucide-react";
+import { Milk, UserRound, Bike, ShieldCheck } from "lucide-react";
 import "./Login.css";
 
 function Login() {
   const navigate = useNavigate();
 
   const [phone, setPhone] = useState("");
+  const [role, setRole] = useState("consumer");
   const [error, setError] = useState("");
 
   const handleLogin = (e) => {
@@ -19,8 +21,14 @@ function Login() {
 
     setError("");
 
-    // Demo login: OTP verification will be connected later.
-    navigate("/consumer/dashboard");
+    // Demo role-based navigation.
+    const dashboardRoutes = {
+      consumer: "/consumer/dashboard",
+      rider: "/rider/dashboard",
+      admin: "/admin/dashboard",
+    };
+
+    navigate(dashboardRoutes[role]);
   };
 
   return (
@@ -42,8 +50,22 @@ function Login() {
             placeholder="Enter 10-digit mobile number"
             maxLength={10}
             value={phone}
-            onChange={(e) => setPhone(e.target.value.replace(/\D/g, ""))}
+            onChange={(e) =>
+              setPhone(e.target.value.replace(/\D/g, ""))
+            }
           />
+
+          <label htmlFor="role">Select Your Role</label>
+
+          <select
+            id="role"
+            value={role}
+            onChange={(e) => setRole(e.target.value)}
+          >
+            <option value="consumer">Consumer</option>
+            <option value="rider">Rider</option>
+            <option value="admin">Admin</option>
+          </select>
 
           {error && <p className="login-error">{error}</p>}
 

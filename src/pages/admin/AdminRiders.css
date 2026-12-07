@@ -1,0 +1,178 @@
+
+.admin-riders {
+  max-width: 900px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 24px 18px;
+  background: #f7faf7;
+  color: #243329;
+}
+
+.riders-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.riders-header h2 {
+  margin: 0 0 6px;
+  font-size: 23px;
+}
+
+.riders-header p {
+  margin: 0;
+  color: #788579;
+  font-size: 13px;
+}
+
+.riders-header svg {
+  color: #238443;
+}
+
+.rider-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.rider-summary div {
+  padding: 18px;
+  background: white;
+  border: 1px solid #e5ebe5;
+  border-radius: 12px;
+}
+
+.rider-summary span {
+  color: #788579;
+  font-size: 12px;
+}
+
+.rider-summary h3 {
+  margin: 9px 0 0;
+  color: #238443;
+  font-size: 25px;
+}
+
+.rider-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  background: white;
+  border: 1px solid #dce5dc;
+  border-radius: 10px;
+  color: #788579;
+}
+
+.rider-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 14px;
+}
+
+.rider-list-title {
+  margin: 25px 0 14px;
+  font-size: 17px;
+}
+
+.rider-card {
+  margin-bottom: 13px;
+  padding: 17px;
+  background: white;
+  border: 1px solid #e5ebe5;
+  border-radius: 12px;
+}
+
+.rider-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rider-avatar {
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #e5f5e9;
+  color: #238443;
+}
+
+.rider-card-heading h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+
+.rider-active,
+.rider-inactive {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.rider-active {
+  color: #238443;
+}
+
+.rider-inactive {
+  color: #c33d3d;
+}
+
+.rider-details {
+  margin: 15px 0;
+  padding-top: 12px;
+  border-top: 1px solid #edf1ed;
+}
+
+.rider-details p {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 9px 0;
+  color: #687568;
+  font-size: 13px;
+}
+
+.rider-details svg {
+  color: #238443;
+}
+
+.rider-status-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px;
+  border: none;
+  border-radius: 8px;
+  background: #e9f6ed;
+  color: #238443;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.no-riders {
+  padding: 25px;
+  text-align: center;
+  color: #788579;
+  background: white;
+  border-radius: 10px;
+}
+
+.rider-demo-note {
+  margin-top: 20px;
+  text-align: center;
+  color: #9a7a36;
+  font-size: 12px;
+}
+
+@media (max-width: 480px) {
+  .admin-riders {
+    padding: 18px 13px;
+  }
+}

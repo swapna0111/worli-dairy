@@ -1,0 +1,34 @@
+
+.rider-content {
+  min-height: 100vh;
+  padding-bottom: 85px;
+}
+
+.rider-navigation {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: white;
+  border-top: 1px solid #e5ebe5;
+  padding: 12px 8px;
+}
+
+.rider-navigation a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  text-decoration: none;
+  color: #879187;
+  font-size: 11px;
+}
+
+.rider-navigation a.active {
+  color: #238443;
+  font-weight: 600;
+}
