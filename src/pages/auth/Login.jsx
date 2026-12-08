@@ -1,34 +1,74 @@
 
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Milk, UserRound, Bike, ShieldCheck } from "lucide-react";
+import { Milk } from "lucide-react";
+import { supabase } from "../../lib/supabase";
 import "./Login.css";
 
 function Login() {
   const navigate = useNavigate();
 
-  const [phone, setPhone] = useState("");
-  const [role, setRole] = useState("consumer");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
+    setError("");
 
-    if (!/^[6-9]\d{9}$/.test(phone)) {
-      setError("Please enter a valid 10-digit mobile number.");
+    if (!email.trim() || !password) {
+      setError("Please enter your email and password.");
       return;
     }
 
-    setError("");
+    setLoading(true);
 
-    // Demo role-based navigation.
-    const dashboardRoutes = {
-      consumer: "/consumer/dashboard",
-      rider: "/rider/dashboard",
-      admin: "/admin/dashboard",
-    };
+    try {
+      // Step 1: Authenticate with Supabase
+      const { data: authData, error: authError } =
+        await supabase.auth.signInWithPassword({
+          email: email.trim(),
+          password,
+        });
 
-    navigate(dashboardRoutes[role]);
+      if (authError) {
+        throw authError;
+      }
+
+      // Step 2: Get the user's actual role from profiles
+      const { data: profile, error: profileError } =
+        await supabase
+          .from("profiles")
+          .select("role")
+          .eq("id", authData.user.id)
+          .single();
+
+      if (profileError || !profile) {
+        await supabase.auth.signOut();
+        throw new Error("User profile not found. Please contact admin.");
+      }
+
+      // Step 3: Navigate according to database role
+      const dashboardRoutes = {
+        consumer: "/consumer/dashboard",
+        rider: "/rider/dashboard",
+        admin: "/admin/dashboard",
+      };
+
+      const destination = dashboardRoutes[profile.role];
+
+      if (!destination) {
+        await supabase.auth.signOut();
+        throw new Error("Invalid user role.");
+      }
+
+      navigate(destination);
+    } catch (err) {
+      setError(err.message || "Login failed. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -42,34 +82,33 @@ function Login() {
         <p>Fresh milk delivered to your doorstep</p>
 
         <form onSubmit={handleLogin}>
-          <label htmlFor="phone">Mobile Number</label>
+          <label htmlFor="email">Email Address</label>
 
           <input
-            id="phone"
-            type="tel"
-            placeholder="Enter 10-digit mobile number"
-            maxLength={10}
-            value={phone}
-            onChange={(e) =>
-              setPhone(e.target.value.replace(/\D/g, ""))
-            }
+            id="email"
+            type="email"
+            placeholder="Enter your email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
           />
 
-          <label htmlFor="role">Select Your Role</label>
+          <label htmlFor="password">Password</label>
 
-          <select
-            id="role"
-            value={role}
-            onChange={(e) => setRole(e.target.value)}
-          >
-            <option value="consumer">Consumer</option>
-            <option value="rider">Rider</option>
-            <option value="admin">Admin</option>
-          </select>
+          <input
+            id="password"
+            type="password"
+            placeholder="Enter your password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
 
           {error && <p className="login-error">{error}</p>}
 
-          <button type="submit">Continue</button>
+          <button type="submit" disabled={loading}>
+            {loading ? "Signing in..." : "Login"}
+          </button>
         </form>
 
         <p className="login-footer">
